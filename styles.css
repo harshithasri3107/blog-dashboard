@@ -1,0 +1,352 @@
+/* ============================================
+   My Blog — styles.css
+   ============================================ */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6fb;
+    color: #030303;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ===== sidebar: narrow icon rail ===== */
+.sidebar {
+    width: 72px;
+    background: white;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+.logo-mini {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #4a7fe8;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.nav-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa3b2;          /* grey icons */
+    cursor: pointer;
+    margin: 4px 0;
+}
+.nav-icon:hover {
+    background: #f0f3fa;
+    color: #4a7fe8;
+}
+.nav-icon.active {
+    background: #4a7fe8;      /* blue square = current page */
+    color: white;
+}
+.logout-icon {
+    margin-top: auto;         /* pinned to the bottom */
+}
+.logout-icon:hover {
+    background: #fdecea;
+    color: #e85c5c;
+}
+
+/* ===== main area + topbar ===== */
+.main {
+    padding: 24px 32px;
+    flex: 1;
+    min-width: 0;
+}
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+#pageTitle {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0;
+    padding-bottom: 8px;
+    position: relative;
+    /* gradient text: paint a gradient, then clip it to the letters */
+    background: linear-gradient(90deg, #4a7fe8, #8e5ce8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+/* small two-color accent bar under the title */
+#pageTitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #4a7fe8 50%, #f5b942 50%);
+}
+.topbar-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.topbar-right input {
+    padding: 9px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    width: 210px;
+    background: white;
+}
+.topbar-right input:focus {
+    border-color: #4a7fe8;
+}
+.topbar-right button {
+    padding: 9px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: white;
+    cursor: pointer;
+}
+.topbar-right .new-post-button {
+    background: #4a7fe8;
+    color: white;
+    border: none;
+}
+
+/* ===== post rows ===== */
+.post-row {
+    background: white;
+    border-radius: 8px;
+    border-left: 4px solid #4a7fe8;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    padding: 16px;
+    margin-bottom: 12px;
+}
+.post-row h3 {
+    color: #4a7fe8;
+    margin: 0 0 6px;
+    text-transform: capitalize;   /* Latin titles are all lowercase */
+}
+.post-row p {
+    color: #666;
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+.post-row button {
+    background: #f5b942;
+    color: #333;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== pagination ===== */
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+.pager button {
+    padding: 6px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+.pager button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.pager span {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ===== dashboard greeting ===== */
+.hello {
+    font-size: 42px;
+    font-weight: 800;
+    color: #111;
+    margin: 4px 0 4px;
+}
+.hello-sub {
+    color: #999;
+    font-size: 14px;
+    margin: 0 0 28px;
+}
+
+/* ===== dashboard stats ===== */
+.stats {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.stat-card {
+    flex: 1;
+    min-width: 140px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    padding: 20px;
+    text-align: center;
+}
+.stat-card .num {
+    font-size: 30px;
+    font-weight: bold;
+    color: #4a7fe8;
+}
+.stat-card .label {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+}
+.section-heading {
+    color: #555;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 0 12px;
+}
+
+/* ===== white card container (detail + form) ===== */
+.card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    padding: 20px 24px;
+}
+/* the list page card is just a wrapper — keep it invisible
+   so post rows sit directly on the grey background */
+#listPage .card {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ===== action buttons ===== */
+.back-btn, .cancel-btn, .edit-btn, .delete-btn, .save-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 8px;
+    font-size: 13px;
+}
+.back-btn, .cancel-btn {
+    background: white;
+    border: 1px solid #ddd;
+    color: #555;
+}
+.edit-btn { background: #f5b942; color: #333; }
+.delete-btn { background: #e85c5c; color: white; }
+.save-btn { background: #4a7fe8; color: white; }
+
+/* ===== post detail ===== */
+#postTitle {
+    color: #4a7fe8;
+    margin: 18px 0 8px;
+    text-transform: capitalize;
+}
+#postBody {
+    color: #555;
+    line-height: 1.7;
+    max-width: 720px;
+}
+#detailedActions { margin: 16px 0; }
+#detailPage h3 {
+    margin: 24px 0 4px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+
+/* ===== write a comment ===== */
+.add-comment {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0 20px;
+}
+.add-comment textarea {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+}
+.add-comment textarea:focus {
+    border-color: #4a7fe8;
+}
+/* my own comments get a subtle highlight */
+.comment.mine {
+    background: #f6f9ff;
+    border-left: 3px solid #4a7fe8;
+    padding-left: 10px;
+    border-radius: 4px;
+}
+
+/* ===== comments ===== */
+.comment {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 12px 0;
+}
+.comment:last-child { border-bottom: none; }
+.comment strong {
+    color: #4a7fe8;
+    text-transform: capitalize;
+}
+.comment small { color: #999; margin-left: 6px; }
+.comment p {
+    margin: 6px 0 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* ===== new/edit form ===== */
+#formPage h2 { color: #4a7fe8; margin-top: 0; }
+#formPage input, #formPage textarea {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+#formPage input:focus, #formPage textarea:focus {
+    border-color: #4a7fe8;
+}

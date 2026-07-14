@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+
+    <!-- the CSS now lives in its own file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app">
+        <div class="sidebar">
+            <div class="logo-mini">@</div>
+            <nav>
+                <!-- inline SVG icons: they inherit color via currentColor -->
+                <div class="nav-icon active" id="navDashboard" title="Dashboard" onclick="showDashboard()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+                </div>
+                <div class="nav-icon" id="navPosts" title="Posts" onclick="showPosts()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+                </div>
+                <div class="nav-icon" id="navNew" title="New post" onclick="showAddForm()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </div>
+            </nav>
+            <div class="nav-icon logout-icon" title="Log out" onclick="alert('Logged out (demo only)')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </div>
+        </div>
+        <div class="main">
+            <div class="topbar">
+                <h1 id="pageTitle">DASHBOARD</h1>
+                <div class="topbar-right">
+                    <input type="text" id="searchBox" placeholder="search something..."
+                           onkeydown="if (event.key === 'Enter') searchPosts()">
+                    <button onclick="searchPosts()">Search</button>
+                    <button class="new-post-button" onclick="showAddForm()">New post</button>
+                </div>
+            </div>
+
+            <div id="dashboardPage">
+                <h2 class="hello" id="helloUser">Hello!</h2>
+                <p class="hello-sub">Welcome back to @myblog</p>
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="num" id="statPosts">–</div>
+                        <div class="label">Total posts</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num" id="statComments">–</div>
+                        <div class="label">Total comments</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="num" id="statMine">–</div>
+                        <div class="label">Written by me</div>
+                    </div>
+                </div>
+                <h3 class="section-heading">Recent posts</h3>
+                <div id="recentList"></div>
+            </div>
+
+            <div id="listPage" class="hidden">
+                <div class="card">
+                    <div id="postList">
+                        <!-- Posts are loaded here by JavaScript from jsonplaceholder -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="detailPage" class="hidden">
+                <div class="card">
+                    <button class="back-btn" onclick="goBack()">&larr; Back</button>
+                    <h2 id="postTitle"></h2>
+                    <p id="postBody"></p>
+                    <div id="detailedActions">
+                        <button class="edit-btn" onclick="showEditForm()">Edit</button>
+                        <button class="delete-btn" onclick="deletePost()">Delete</button>
+                    </div>
+                    <h3>Comments</h3>
+                    <div class="add-comment">
+                        <textarea id="commentInput" rows="2" placeholder="Write a comment..."></textarea>
+                        <button class="save-btn" onclick="addComment()">Comment</button>
+                    </div>
+                    <div id="commentList"></div>
+                </div>
+            </div>
+
+            <div id="formPage" class="hidden">
+                <div class="card">
+                    <h2 id="formHeading">New Post</h2>
+                    <input type="text" id="titleInput" placeholder="Title">
+                    <textarea id="bodyInput" rows="4" placeholder="Body"></textarea>
+                    <button class="save-btn" onclick="savePost()">Save</button>
+                    <button class="cancel-btn" onclick="goBack()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- the JavaScript now lives in its own file.
+         Loaded at the END of body so all elements above already exist
+         when the script runs. -->
+    <script src="script.js"></script>
+</body>
+</html>
